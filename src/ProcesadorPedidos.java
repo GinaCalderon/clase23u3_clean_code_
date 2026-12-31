@@ -1,6 +1,10 @@
 import java.util.Locale;
 
 public class ProcesadorPedidos {
+    private static final double TASA_DESCUENTO_VIP = 0.15;
+    private static final double TASA_DESCUENTO_CANTIDAD = 0.08;
+    private static final double TASA_IMPUESTO = 0.15;
+    private static final int CANTIDAD_MINIMA_DESCUENTO = 5;
 
     // TODO 1: Refactorizar nombres confusos y dividir este metodo extenso en
     // metodos cortos y cohesivos:
@@ -14,7 +18,7 @@ public class ProcesadorPedidos {
         double subtotal = calcularSubtotal(pedido);
         double descuento = calcularDescuento(pedido, subtotal);
         double subtotalConDescuento = subtotal - descuento;
-        double impuesto = subtotalConDescuento * 0.15;
+        double impuesto = subtotalConDescuento * TASA_IMPUESTO;
         double totalFinal = subtotalConDescuento + impuesto;
 
         return formatearResumen(pedido, totalFinal);
@@ -26,11 +30,11 @@ public class ProcesadorPedidos {
 
     private double calcularDescuento(Pedido pedido, double subtotal) {
         if (pedido.isEsVip()) {
-            return subtotal * 0.15;
+            return subtotal * TASA_DESCUENTO_VIP;
         }
 
-        if (pedido.getCantidad() >= 5) {
-            return subtotal * 0.08;
+        if (pedido.getCantidad() >= CANTIDAD_MINIMA_DESCUENTO) {
+            return subtotal * TASA_DESCUENTO_CANTIDAD;
         }
 
         return 0.0;
